@@ -18,10 +18,11 @@ export default async function page() {
   });
 
   return (
-    <article className="content">
+    <article className="content space-y-20">
       {upcoming.length > 0 && (
         <section>
-          <h2>Upcoming concerts</h2>
+          <h2 className="sm:text-center">Upcoming concerts</h2>
+          <hr />
           <ul>
             {upcoming.map((concert) => (
               <ConcertCard
@@ -35,8 +36,7 @@ export default async function page() {
         </section>
       )}
 
-      <br />
-      <h2>Previous concerts</h2>
+      <h2 className="sm:text-center">Previous concerts</h2>
       {(() => {
         const concertsByYear = previous.reduce(
           (acc, concert) => {
@@ -54,7 +54,8 @@ export default async function page() {
 
         return years.map((year) => (
           <div key={year}>
-            <h3 className="mt-4 font-medium">{year}</h3>
+            <h2 className="mt-4 sm:text-center font-medium">{year}</h2>
+            <hr />
             <ul>
               {concertsByYear[year].map((concert) => (
                 <ConcertCard
